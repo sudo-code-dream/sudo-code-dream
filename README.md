@@ -2,7 +2,7 @@
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/sudo-code-dream/sudo-code-dream/main/about.svg" width="100%" alt="Terminal Cat">
+<img src="https://raw.githubusercontent.com/sudo-code-dream/sudo-code-dream/f909231340cd6da0a520260195ab1e8b88ee2f5d/about.svg" width="100%" alt="Terminal Cat">
 
 <br/>
 
