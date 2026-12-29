@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/sudo-code-dream/sudo-code-dream/7c70b9aeaf9752bafb0b4f5026adaca2cfde8807/header.svg" width="100%" alt="Blueprint Title Block">
+<img src="https://raw.githubusercontent.com/sudo-code-dream/sudo-code-dream/157942f212aa93d03d0c4bfcc35823ec1e0d086f/header.svg" width="100%" alt="Blueprint Title Block">
 
 <br/>
 
