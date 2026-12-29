@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/sudo-code-dream/sudo-code-dream/main/header.svg" width="100%" alt="Terminal Boot">
+<img src="https://raw.githubusercontent.com/sudo-code-dream/sudo-code-dream/main/header.svg" width="100%" alt="Blueprint Title Block">
 
 <br/>
 
