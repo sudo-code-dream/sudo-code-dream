@@ -1,32 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300">
   <style>
-    text { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; dominant-baseline: middle; }
-    @keyframes ln0 { 0%,0% { opacity: 0 } 2%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
-    @keyframes ln1 { 0%,3% { opacity: 0 } 5%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
-    @keyframes ln2 { 0%,6% { opacity: 0 } 8%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
-    @keyframes ln3 { 0%,9% { opacity: 0 } 11%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
-    @keyframes ln4 { 0%,12% { opacity: 0 } 14%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
-    @keyframes ln5 { 0%,15% { opacity: 0 } 17%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
-    @keyframes ln6 { 0%,18% { opacity: 0 } 20%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
-    @keyframes blink { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
-    .ln0 { animation: ln0 12s ease-in-out infinite }
-    .ln1 { animation: ln1 12s ease-in-out infinite }
-    .ln2 { animation: ln2 12s ease-in-out infinite }
-    .ln3 { animation: ln3 12s ease-in-out infinite }
-    .ln4 { animation: ln4 12s ease-in-out infinite }
-    .ln5 { animation: ln5 12s ease-in-out infinite }
-    .ln6 { animation: ln6 12s ease-in-out infinite }
+    .dim { stroke-dasharray: 360; stroke-dashoffset: 360; animation: dimDraw 12s ease-out infinite; }
+    .live { animation: livePulse 12s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    @keyframes dimDraw {
+      0% { stroke-dashoffset: 360; }
+      28%, 88% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 360; }
+    }
+    @keyframes livePulse {
+      0%, 60%, 100% { opacity: 0.85; }
+      70% { opacity: 0.25; }
+    }
   </style>
-  <rect width="100%" height="100%" fill="#0a0a0b" rx="14" ry="14"/>
-  <g opacity="0.5">
-    <circle cx="24" cy="24" r="6" fill="#ff5f57"/>
-    <circle cx="44" cy="24" r="6" fill="#febc2e"/>
-    <circle cx="64" cy="24" r="6" fill="#28c840"/>
+  <defs>
+    <!-- Cyanotype paper: subtle vertical fall-off so the top reads slightly
+         lighter than the bottom, like sun-bleached print. -->
+    <linearGradient id="bp-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e3a6e" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#0e3a6e" stop-opacity="1"/>
+    </linearGradient>
+    <!-- Light grid (every 20px). Faint enough to read as paper texture and
+         not compete with foreground text. -->
+    <pattern id="bp-grid" x="24" y="24" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#7d9fc4" stroke-width="0.5" stroke-opacity="0.22"/>
+    </pattern>
+    <!-- Heavier grid every 100px (every 5 cells) for a "section line" feel. -->
+    <pattern id="bp-grid-major" x="24" y="24" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#7d9fc4" stroke-width="0.75" stroke-opacity="0.32"/>
+    </pattern>
+  </defs>
+
+  <!-- Paper -->
+  <rect width="100%" height="100%" fill="url(#bp-paper)" rx="4" ry="4"/>
+
+  <!-- Grid (clipped to inside the sheet border) -->
+  <rect x="24" y="24" width="752" height="252" fill="url(#bp-grid)"/>
+  <rect x="24" y="24" width="752" height="252" fill="url(#bp-grid-major)"/>
+
+  <!-- Sheet border + corner registration marks -->
+  <rect x="24" y="24" width="752" height="252" fill="none" stroke="#f1ece1" stroke-width="1" stroke-opacity="0.7"/>
+  <g>
+    <line x1="19" y1="24" x2="29" y2="24" stroke="#f1ece1" stroke-width="1"/>
+    <line x1="24" y1="19" x2="24" y2="29" stroke="#f1ece1" stroke-width="1"/>
   </g>
-  <text x="400" y="28" fill="#5a5a64" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">~ / readme</text>
-  <g class="ln0" transform="translate(40 96)"><text fill="#4ade80">$</text><text x="20" fill="#e7e7ea">./identity --reveal</text></g>
-  <g class="ln2" transform="translate(60 140)"><text fill="#5a5a64">[</text><text x="6" fill="#4ade80">→</text><text x="20" fill="#5a5a64">]</text><text x="40" fill="#5a5a64">name</text><text x="160" fill="#e7e7ea">fud00</text></g>
-  <g class="ln3" transform="translate(60 162)"><text fill="#5a5a64">[</text><text x="6" fill="#4ade80">→</text><text x="20" fill="#5a5a64">]</text><text x="40" fill="#5a5a64">role</text><text x="160" fill="#e7e7ea">Software Engineer</text></g>
-  <g class="ln4" transform="translate(60 184)"><text fill="#5a5a64">[</text><text x="6" fill="#4ade80">→</text><text x="20" fill="#5a5a64">]</text><text x="40" fill="#5a5a64">org</text><text x="160" fill="#e7e7ea">VS Technologies</text></g>
-  <g class="ln6" transform="translate(40 228)"><text fill="#4ade80">$</text><text x="20" fill="#e7e7ea">ready</text><rect x="78" y="-7" width="9" height="14" fill="#e7e7ea" style="animation: blink 1s steps(1) infinite" /></g>
+  <g>
+    <line x1="771" y1="24" x2="781" y2="24" stroke="#f1ece1" stroke-width="1"/>
+    <line x1="776" y1="19" x2="776" y2="29" stroke="#f1ece1" stroke-width="1"/>
+  </g>
+  <g>
+    <line x1="19" y1="276" x2="29" y2="276" stroke="#f1ece1" stroke-width="1"/>
+    <line x1="24" y1="271" x2="24" y2="281" stroke="#f1ece1" stroke-width="1"/>
+  </g>
+  <g>
+    <line x1="771" y1="276" x2="781" y2="276" stroke="#f1ece1" stroke-width="1"/>
+    <line x1="776" y1="271" x2="776" y2="281" stroke="#f1ece1" stroke-width="1"/>
+  </g>
+
+  <!-- Top strip: figure label + sheet count + 'live' indicator -->
+  <text x="36" y="40" fill="#7d9fc4" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">FIG. 01    PROFILE</text>
+  <g transform="translate(764 36)">
+    <text text-anchor="end" fill="#7d9fc4" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">SHEET 01 / 05</text>
+    <circle class="live" cx="6" cy="-3" r="2" fill="#ffffff" opacity="0.85"/>
+  </g>
+  <!-- Hairline divider under the top strip -->
+  <line x1="32" y1="48" x2="768" y2="48" stroke="#7d9fc4" stroke-width="0.75" stroke-opacity="0.4"/>
+
+  <!-- Dimension annotation above the name (W = NN) -->
+  <g class="dim">
+    <!-- Extension lines descending from the dimension line toward the name -->
+    <line x1="311" y1="90" x2="311" y2="96" stroke="#ffffff" stroke-width="1"/>
+    <line x1="490" y1="90" x2="490" y2="96" stroke="#ffffff" stroke-width="1"/>
+    <!-- Dimension line itself -->
+    <line x1="299" y1="84" x2="502" y2="84" stroke="#ffffff" stroke-width="1"/>
+  </g>
+  <!-- Arrow heads (filled triangles, NOT inside .dim so they don't dasharray-blink) -->
+  <path d="M 295 84 l 5 -3 l 0 6 Z" fill="#ffffff"/>
+  <path d="M 506 84 l -5 -3 l 0 6 Z" fill="#ffffff"/>
+  <!-- Dimension value text (breaks the dimension line) -->
+  <rect x="362" y="76" width="76" height="16" fill="#0e3a6e"/>
+  <text x="400" y="88" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.5">L = 5</text>
+
+  <!-- Hero name: tracked-out uppercase caps -->
+  <text x="400" y="152" text-anchor="middle" fill="#f1ece1" font-family='"Inter", system-ui, sans-serif' font-size="50" font-weight="800" letter-spacing="6">FUD00</text>
+  <!-- Baseline rule (extends past the name on both sides) -->
+  <line x1="295" y1="158" x2="506" y2="158" stroke="#f1ece1" stroke-width="1" stroke-opacity="0.85"/>
+
+  <!-- Numbered callouts row (role / org / location) -->
+  <g>
+      <circle cx="227" cy="196" r="9" fill="none" stroke="#ffffff" stroke-width="1.25"/>
+      <text x="227" y="199" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10" font-weight="700">1</text>
+      <text x="244" y="200" fill="#f1ece1" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.2">SOFTWARE ENGINEER</text>
+    </g>
+  <g>
+      <circle cx="426.6" cy="196" r="9" fill="none" stroke="#ffffff" stroke-width="1.25"/>
+      <text x="426.6" y="199" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10" font-weight="700">2</text>
+      <text x="443.6" y="200" fill="#f1ece1" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.2">VS TECHNOLOGIES</text>
+    </g>
+
+  <!-- Bottom title block (5 cells: DRAWN BY / DATE / SCALE / REV / SHEET) -->
+  <g>
+    <rect x="24" y="236" width="150" height="40" fill="none" stroke="#7d9fc4" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="32" y="248" fill="#7d9fc4" font-family="ui-monospace, monospace" font-size="8" letter-spacing="1.2">DRAWN BY</text>
+    <text x="32" y="268" fill="#f1ece1" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">FU</text>
+  </g>
+  <g>
+    <rect x="174" y="236" width="150" height="40" fill="none" stroke="#7d9fc4" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="182" y="248" fill="#7d9fc4" font-family="ui-monospace, monospace" font-size="8" letter-spacing="1.2">DATE</text>
+    <text x="182" y="268" fill="#f1ece1" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">26.10</text>
+  </g>
+  <g>
+    <rect x="324" y="236" width="150" height="40" fill="none" stroke="#7d9fc4" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="332" y="248" fill="#7d9fc4" font-family="ui-monospace, monospace" font-size="8" letter-spacing="1.2">SCALE</text>
+    <text x="332" y="268" fill="#f1ece1" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">1:1</text>
+  </g>
+  <g>
+    <rect x="474" y="236" width="150" height="40" fill="none" stroke="#7d9fc4" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="482" y="248" fill="#7d9fc4" font-family="ui-monospace, monospace" font-size="8" letter-spacing="1.2">REV</text>
+    <text x="482" y="268" fill="#f1ece1" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">1.0</text>
+  </g>
+  <g>
+    <rect x="624" y="236" width="152" height="40" fill="none" stroke="#7d9fc4" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="632" y="248" fill="#7d9fc4" font-family="ui-monospace, monospace" font-size="8" letter-spacing="1.2">SHEET</text>
+    <text x="632" y="268" fill="#f1ece1" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">01 / 05</text>
+  </g>
 </svg>
