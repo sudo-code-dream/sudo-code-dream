@@ -6,7 +6,7 @@
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/sudo-code-dream/sudo-code-dream/main/skills.svg" width="100%" alt="Terminal Skills">
+<img src="https://raw.githubusercontent.com/sudo-code-dream/sudo-code-dream/9b5275ff811b5fc66d8cd96ad15d7f6ef84f675a/skills.svg" width="100%" alt="Terminal Skills">
 
 <br/>
 
